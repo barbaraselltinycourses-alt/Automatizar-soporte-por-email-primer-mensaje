@@ -1,0 +1,1905 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Section 1 - Cover and Zapier Button</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+    :root{
+      --ink:#fff8ef;
+      --muted:rgba(255,248,239,.74);
+      --muted-2:rgba(255,248,239,.58);
+      --accent:#ff6a22;
+      --accent-2:#ffb15f;
+      --zapier:#ff4f00;
+      --dark:#130d0b;
+      --purple:#6d5cff;
+      --blue:#32b4ff;
+      --green:#55e29d;
+      --glass:rgba(255,255,255,.12);
+      --glass-line:rgba(255,255,255,.24);
+      --hot:#ff3d00;
+      --pink:#ff4fd8;
+      --cyan:#35dcff;
+    }
+
+    *{box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family:"Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color:var(--ink);
+      background:#100b09;
+      overflow-x:hidden;
+    }
+
+    /*
+      Images:
+      1. Logo: paste your URL into src="" inside .brand-logo.
+      2. Screenshot: paste your URL into src="" inside .automation-image.
+      There is no default image. This is ready for pasted URLs.
+    */
+
+    .hero-landing{
+      position:relative;
+      min-height:100svh;
+      isolation:isolate;
+      overflow:hidden;
+      background:
+        radial-gradient(circle at 13% 13%, rgba(255, 177, 95, .32) 0 9%, transparent 24%),
+        radial-gradient(circle at 84% 16%, rgba(109, 92, 255, .28) 0 9%, transparent 26%),
+        radial-gradient(circle at 62% 58%, rgba(255, 106, 34, .30) 0 13%, transparent 38%),
+        radial-gradient(circle at 24% 88%, rgba(50, 180, 255, .18) 0 7%, transparent 28%),
+        linear-gradient(135deg, #130b09 0%, #24100c 34%, #4b1a0c 62%, #ff6a22 128%);
+    }
+
+    .hero-landing::before{
+      content:"";
+      position:absolute;
+      inset:-20%;
+      z-index:-3;
+      background:
+        linear-gradient(115deg, transparent 0 18%, rgba(255,255,255,.075) 18.3% 18.6%, transparent 18.9% 100%),
+        linear-gradient(78deg, transparent 0 63%, rgba(255,255,255,.055) 63.3% 63.7%, transparent 64% 100%);
+      opacity:.85;
+      transform:rotate(-2deg);
+    }
+
+    .hero-landing::after{
+      content:"";
+      position:absolute;
+      left:0;
+      right:0;
+      bottom:-1px;
+      height:34vh;
+      z-index:-2;
+      background:
+        radial-gradient(120% 72% at 50% 100%, rgba(255,255,255,.56) 0%, rgba(255,255,255,0) 58%),
+        linear-gradient(180deg, rgba(19,11,9,0) 0%, rgba(246,238,228,.20) 38%, rgba(255,247,239,.72) 76%, #ffffff 100%);
+      pointer-events:none;
+    }
+
+    .noise{
+      position:absolute;
+      inset:0;
+      z-index:-1;
+      opacity:.35;
+      pointer-events:none;
+      background-image:
+        radial-gradient(rgba(255,255,255,.12) 1px, transparent 1px),
+        radial-gradient(rgba(255,106,34,.14) 1px, transparent 1px);
+      background-size:22px 22px, 42px 42px;
+      mask-image:linear-gradient(90deg, transparent 0%, black 28%, black 100%);
+    }
+
+    .orb{
+      position:absolute;
+      border-radius:999px;
+      filter:blur(18px);
+      opacity:.72;
+      pointer-events:none;
+      mix-blend-mode:screen;
+    }
+
+    .orb.one{
+      width:300px;
+      height:300px;
+      right:9vw;
+      top:12vh;
+      background:rgba(255,106,34,.36);
+      animation:floatOne 10s ease-in-out infinite;
+    }
+
+    .orb.two{
+      width:240px;
+      height:240px;
+      left:8vw;
+      bottom:16vh;
+      background:rgba(109,92,255,.22);
+      animation:floatTwo 12s ease-in-out infinite;
+    }
+
+    @keyframes floatOne{
+      0%,100%{transform:translate3d(0,0,0) scale(1);}
+      50%{transform:translate3d(-28px,22px,0) scale(1.08);}
+    }
+
+    @keyframes floatTwo{
+      0%,100%{transform:translate3d(0,0,0) scale(1);}
+      50%{transform:translate3d(30px,-24px,0) scale(1.05);}
+    }
+
+    .hero-inner{
+      width:min(1180px, calc(100% - 40px));
+      margin:0 auto;
+      min-height:100svh;
+      display:grid;
+      grid-template-columns:minmax(0, 1.02fr) minmax(360px, .98fr);
+      gap:clamp(36px, 5vw, 72px);
+      align-items:center;
+      padding:clamp(34px, 6vw, 78px) 0 clamp(78px, 10vw, 130px);
+      position:relative;
+    }
+
+    .hero-copy{
+      position:relative;
+    }
+
+    .brand-row{
+      position:absolute;
+      top:clamp(-118px, -9.2vw, -80px);
+      left:clamp(-168px, -13vw, -112px);
+      z-index:2;
+      display:flex;
+      align-items:center;
+      gap:14px;
+      min-height:0;
+      margin-bottom:0;
+    }
+
+    .brand-logo{
+      width:min(750px, 96vw);
+      max-height:190px;
+      object-fit:contain;
+      display:block;
+      filter:drop-shadow(0 18px 34px rgba(0,0,0,.28));
+    }
+
+    /* Logo:
+       paste your URL into src="".
+       While src is empty, no visual placeholder is shown.
+    */
+    .brand-logo[src=""],
+    .brand-logo:not([src]),
+    .brand-logo.is-empty{display:none;}
+
+    .brand-placeholder{
+      display:none;
+      align-items:center;
+      min-height:42px;
+      padding:10px 16px;
+      border-radius:999px;
+      color:rgba(255,248,239,.9);
+      font-size:14px;
+      font-weight:800;
+      letter-spacing:.02em;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.16);
+      box-shadow:0 12px 32px rgba(0,0,0,.18);
+      backdrop-filter:blur(12px);
+    }
+
+    .brand-logo[src=""] + .brand-placeholder,
+    .brand-logo:not([src]) + .brand-placeholder,
+    .brand-logo.is-empty + .brand-placeholder{display:inline-flex;}
+
+    h1{
+      margin:clamp(18px, 1.8vw, 28px) 0 0;
+      max-width:790px;
+      font-family:"Space Grotesk", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+      font-size:clamp(54px, 8.7vw, 118px);
+      line-height:.84;
+      letter-spacing:-.082em;
+      font-weight:700;
+      text-wrap:balance;
+      text-shadow:0 22px 70px rgba(0,0,0,.28);
+    }
+
+    .description{
+      margin:clamp(22px, 3vw, 30px) 0 0;
+      max-width:690px;
+      color:var(--muted);
+      font-size:clamp(17px, 1.55vw, 20px);
+      line-height:1.58;
+      letter-spacing:-.045em;
+      font-weight:600;
+    }
+
+    .badges{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-top:30px;
+      flex-wrap:wrap;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      min-height:38px;
+      color:rgba(255,255,255,.92);
+      font-size:13px;
+      font-weight:900;
+      white-space:nowrap;
+      position:relative;
+    }
+
+    .badge:not(:last-child)::after{
+      content:"";
+      width:4px;
+      height:4px;
+      border-radius:50%;
+      background:rgba(255,255,255,.32);
+      margin-left:4px;
+    }
+
+    .badge svg{
+      width:16px;
+      height:16px;
+      stroke:#ffb15f;
+      fill:none;
+      stroke-width:2.5;
+      flex:0 0 auto;
+      filter:drop-shadow(0 0 12px rgba(255,177,95,.55));
+    }
+
+    .template-cta{
+      margin-top:clamp(34px, 5vw, 48px);
+      display:flex;
+      align-items:center;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+
+    .template-cta-mobile{display:none;}
+
+    .template-btn{
+      position:relative;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:14px;
+      min-height:96px;
+      padding:0 clamp(32px, 5.2vw, 64px);
+      border-radius:999px;
+      color:#fffaf4;
+      background:
+        linear-gradient(120deg, rgba(255,255,255,.30) 0%, rgba(255,255,255,.06) 18%, transparent 36%),
+        radial-gradient(circle at 14% 10%, rgba(255,255,255,.42), transparent 26%),
+        linear-gradient(135deg, #ff4f00 0%, #ff7a18 34%, #ff2fd6 70%, #35dcff 135%);
+      text-decoration:none;
+      font-family:"Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+      font-size:clamp(21px, 2.15vw, 30px);
+      font-weight:900;
+      letter-spacing:-.065em;
+      box-shadow:
+        0 32px 90px rgba(255,79,0,.46),
+        0 0 48px rgba(255,47,214,.16),
+        0 0 0 1px rgba(255,255,255,.28),
+        inset 0 1px 0 rgba(255,255,255,.58),
+        inset 0 -14px 28px rgba(35,5,2,.24);
+      transform:translateY(0) translateZ(0);
+      transition:transform .22s ease, box-shadow .22s ease, filter .22s ease;
+      overflow:hidden;
+      isolation:isolate;
+      backdrop-filter:blur(18px);
+    }
+
+    .template-btn::before{
+      content:"";
+      position:absolute;
+      inset:-3px;
+      z-index:-1;
+      border-radius:inherit;
+      background:linear-gradient(90deg, var(--hot), var(--pink), var(--cyan), var(--hot));
+      background-size:240% 100%;
+      filter:blur(16px);
+      opacity:.52;
+      animation:ctaAura 5.8s linear infinite;
+    }
+
+    .template-btn::after{
+      content:"";
+      position:absolute;
+      inset:1px;
+      border-radius:inherit;
+      background:linear-gradient(115deg, transparent 0 30%, rgba(255,255,255,.50) 44%, transparent 58% 100%);
+      transform:translateX(-130%);
+      transition:transform .8s cubic-bezier(.2,.8,.2,1);
+      mix-blend-mode:screen;
+    }
+
+    @keyframes ctaAura{
+      0%{background-position:0% 50%;}
+      100%{background-position:240% 50%;}
+    }
+
+    .template-btn:hover{
+      transform:translateY(-4px) scale(1.015);
+      filter:saturate(1.12);
+      box-shadow:
+        0 42px 110px rgba(255,79,0,.50),
+        0 0 0 1px rgba(255,255,255,.30),
+        inset 0 1px 0 rgba(255,255,255,.56),
+        inset 0 -10px 24px rgba(45,8,2,.20);
+    }
+
+    .template-btn:hover::after{transform:translateX(130%);}
+    .template-btn span{position:relative; z-index:1;}
+
+    .zap-burst{
+      width:42px;
+      height:42px;
+      border-radius:999px;
+      display:grid;
+      place-items:center;
+      flex:0 0 auto;
+      color:#ff4f00;
+      background:rgba(255,255,255,.96);
+      box-shadow:0 12px 34px rgba(0,0,0,.20), inset 0 0 0 1px rgba(255,255,255,.6);
+      font-size:20px;
+      line-height:1;
+    }
+
+    .cta-arrow{
+      transform:translateX(0);
+      transition:transform .22s ease;
+      font-weight:900;
+    }
+
+    .template-btn:hover .cta-arrow{transform:translateX(4px);}
+
+    .cta-note{
+      color:var(--muted-2);
+      font-size:14px;
+      font-weight:700;
+      letter-spacing:-.02em;
+      max-width:220px;
+    }
+
+    .visual-wrap{
+      position:relative;
+      min-height:clamp(390px, 42vw, 520px);
+      display:grid;
+      place-items:center;
+      align-self:start;
+      justify-self:end;
+      width:min(100%, 640px);
+      padding-top:clamp(0px, 1vw, 12px);
+    }
+
+    .visual-glow{
+      position:absolute;
+      width:min(54vw, 640px);
+      aspect-ratio:1;
+      border-radius:999px;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255,106,34,.44), rgba(255,106,34,.12) 40%, transparent 70%);
+      filter:blur(20px);
+      opacity:.9;
+      z-index:-1;
+      transform:translate(72px, -96px);
+    }
+
+    .automation-image{
+      position:absolute;
+      width:min(46vw, 620px);
+      max-width:100%;
+      height:auto;
+      z-index:3;
+      object-fit:contain;
+      padding:12px;
+      border-radius:28px;
+      border:1px solid rgba(255,190,132,.58);
+      background:
+        linear-gradient(160deg, rgba(255,250,244,.14), rgba(255,255,255,.04)),
+        rgba(84,26,8,.42);
+      filter:
+        drop-shadow(0 32px 70px rgba(0,0,0,.36))
+        drop-shadow(0 0 38px rgba(255,106,34,.18));
+      box-shadow:
+        0 24px 64px rgba(0,0,0,.32),
+        0 0 0 1px rgba(255,255,255,.08) inset,
+        0 0 34px rgba(255,136,64,.18);
+      transform:translate(44px, 28px) rotate(-2deg);
+      transform-origin:top right;
+    }
+
+    .automation-image[src=""],
+    .automation-image:not([src]),
+    .automation-image.is-empty{display:none;}
+
+    .automation-image[src]:not([src=""]):not(.is-empty) ~ .flow-fallback{display:none;}
+
+    .flow-fallback{
+      position:relative;
+      width:min(100%, 610px);
+      aspect-ratio:1.05;
+      display:grid;
+      place-items:center;
+      opacity:.96;
+      transform:translate(66px, -92px) scale(1.12);
+      transform-origin:top right;
+    }
+
+    .flow-line{
+      position:absolute;
+      width:76%;
+      height:76%;
+      border-radius:50%;
+      border:1px solid rgba(255,255,255,.18);
+      transform:rotate(-18deg);
+      box-shadow:0 0 80px rgba(255,106,34,.16);
+    }
+
+    .flow-line.two{
+      width:58%;
+      height:58%;
+      transform:rotate(18deg);
+      border-color:rgba(255,177,95,.17);
+    }
+
+    .flow-core{
+      position:absolute;
+      width:170px;
+      height:170px;
+      border-radius:999px;
+      display:grid;
+      place-items:center;
+      font-weight:900;
+      font-size:27px;
+      letter-spacing:-1px;
+      color:white;
+      background:
+        radial-gradient(circle at 34% 24%, rgba(255,255,255,.38), transparent 28%),
+        linear-gradient(135deg, rgba(255,106,34,.95), rgba(109,92,255,.88));
+      box-shadow:0 38px 96px rgba(0,0,0,.35), 0 0 70px rgba(255,106,34,.35);
+    }
+
+    .flow-node{
+      position:absolute;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      color:rgba(255,248,239,.94);
+      font-weight:900;
+      font-size:15px;
+      text-shadow:0 12px 30px rgba(0,0,0,.28);
+    }
+
+    .flow-node::before{
+      content:"";
+      width:14px;
+      height:14px;
+      border-radius:50%;
+      background:var(--accent-2);
+      box-shadow:0 0 0 8px rgba(255,177,95,.12), 0 0 34px rgba(255,177,95,.8);
+    }
+
+    .node-gmail{left:3%; top:24%;}
+    .node-zapier{right:0; top:28%;}
+    .node-draft{left:11%; bottom:18%;}
+    .node-ai{right:12%; bottom:14%;}
+
+    .visual-hint{
+      position:absolute;
+      left:50%;
+      bottom:2%;
+      transform:translateX(-50%);
+      color:rgba(255,248,239,.42);
+      font-size:12px;
+      font-weight:800;
+      text-align:center;
+      letter-spacing:.02em;
+      max-width:320px;
+    }
+
+    .next-gradient{
+      height:220px;
+      margin-top:-220px;
+      background:
+        linear-gradient(
+          180deg,
+          rgba(255,255,255,0) 0%,
+          rgba(255,255,255,.05) 24%,
+          rgba(255,255,255,.16) 42%,
+          rgba(255,255,255,.38) 60%,
+          rgba(255,255,255,.72) 82%,
+          #ffffff 100%
+        );
+      pointer-events:none;
+    }
+
+    @media(max-width:1080px){
+      .hero-inner{
+        grid-template-columns:1fr;
+        min-height:auto;
+        padding-top:44px;
+      }
+
+      .brand-row{
+        position:relative;
+        top:auto;
+        left:auto;
+        min-height:58px;
+        margin-bottom:clamp(24px, 3.5vw, 42px);
+      }
+
+      .brand-logo{
+        width:min(560px, 88vw);
+        max-height:144px;
+      }
+
+      .visual-wrap{
+        min-height:500px;
+        margin-top:4px;
+        width:100%;
+        justify-self:center;
+      }
+
+      .visual-glow{transform:none;}
+      .automation-image{width:min(86vw, 650px);}
+      .automation-image{transform:translateY(18px) rotate(-2deg);}
+      .flow-fallback{transform:none;}
+      h1{max-width:850px;}
+      .description{max-width:760px;}
+    }
+
+    @media(max-width:720px){
+      .hero-inner{
+        width:min(100% - 28px, 1180px);
+        gap:26px;
+        padding-top:26px;
+        padding-bottom:72px;
+      }
+      .brand-row{
+        min-height:auto;
+        margin-bottom:16px;
+      }
+      .brand-logo{
+        width:min(380px, 82vw);
+        max-height:98px;
+      }
+      h1{
+        margin-top:10px;
+        font-size:clamp(42px, 13.5vw, 68px);
+        line-height:.92;
+        letter-spacing:-.06em;
+      }
+      .description{
+        margin-top:16px;
+        font-size:15px;
+        line-height:1.5;
+      }
+      .badges{
+        gap:8px 12px;
+        margin-top:22px;
+      }
+      .badge{font-size:12px; white-space:normal; min-height:auto;}
+      .badge:not(:last-child)::after{display:none;}
+      .template-cta-desktop{
+        display:none;
+      }
+      .template-cta-mobile{
+        display:flex;
+        margin-top:24px;
+        gap:12px;
+      }
+      .template-btn{
+        width:100%;
+        min-height:78px;
+        padding:0 24px;
+        text-align:center;
+      }
+      .cta-note{
+        max-width:none;
+        font-size:13px;
+      }
+      .visual-wrap{
+        min-height:360px;
+        margin-top:10px;
+      }
+      .automation-image{
+        width:min(92vw, 520px);
+        transform:translateY(24px) rotate(-1deg);
+      }
+      .flow-core{width:132px; height:132px; font-size:22px;}
+      .flow-node{font-size:13px;}
+      .node-gmail{left:0; top:22%;}
+      .node-zapier{right:0; top:21%;}
+      .node-draft{left:2%; bottom:21%;}
+      .node-ai{right:5%; bottom:18%;}
+    }
+
+    .section-2{
+      position:relative;
+      isolation:isolate;
+      overflow:hidden;
+      padding:clamp(82px,10vw,140px) clamp(18px,4vw,48px) clamp(96px,11vw,150px);
+      color:#14110f;
+      background:
+        radial-gradient(circle at 10% 22%, rgba(255,90,31,.05), transparent 30%),
+        radial-gradient(circle at 86% 28%, rgba(255,177,92,.07), transparent 34%),
+        radial-gradient(circle at 22% 78%, rgba(255,138,61,.10), transparent 30%),
+        linear-gradient(180deg,#ffffff 0%,#ffffff 34%,#fffdfa 50%,#fff7ef 66%,#ffead8 84%,#ffd9b9 100%);
+    }
+
+    .section-2::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background-image:radial-gradient(rgba(80,41,21,.075) 1px, transparent 1.2px);
+      background-size:18px 18px;
+      mask-image:linear-gradient(180deg, transparent 0 72px, rgba(0,0,0,.18) 140px, transparent 78%);
+      pointer-events:none;
+      z-index:-2;
+    }
+
+    .section-2::after{
+      content:"";
+      position:absolute;
+      left:50%;
+      bottom:-260px;
+      width:min(1200px,92vw);
+      height:520px;
+      transform:translateX(-50%);
+      background:radial-gradient(circle, rgba(255,90,31,.18), transparent 68%);
+      pointer-events:none;
+      z-index:-1;
+    }
+
+    .section-2-wrap{
+      width:min(1180px,100%);
+      margin:0 auto;
+    }
+
+    .section-2-kicker{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      margin-bottom:18px;
+      font-size:13px;
+      font-weight:800;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      color:#8a3a17;
+    }
+
+    .section-2-kicker::before{
+      content:"";
+      width:10px;
+      height:10px;
+      border-radius:999px;
+      background:linear-gradient(135deg,#ff5a1f,#ffb15c);
+      box-shadow:0 0 22px rgba(255,90,31,.55);
+    }
+
+    .section-2-header{
+      display:grid;
+      grid-template-columns:minmax(0,1.1fr) minmax(280px,.65fr);
+      gap:clamp(26px,6vw,86px);
+      align-items:end;
+      margin-bottom:clamp(54px,8vw,92px);
+    }
+
+    .section-2 h2,
+    .section-2 h3,
+    .section-2 p{margin:0;}
+
+    .section-2-header h2{
+      font-family:"Space Grotesk", "Plus Jakarta Sans", sans-serif;
+      font-size:clamp(48px,7.6vw,104px);
+      line-height:.88;
+      letter-spacing:-.07em;
+      max-width:780px;
+    }
+
+    .section-2-header p{
+      color:#594f48;
+      font-size:clamp(17px,1.8vw,21px);
+      line-height:1.65;
+      max-width:460px;
+    }
+
+    .guide-flow{
+      position:relative;
+      display:grid;
+      gap:clamp(62px,9vw,112px);
+    }
+
+    .guide-flow::before{display:none;}
+
+    .step{
+      position:relative;
+      display:grid;
+      grid-template-columns:minmax(0,.88fr) minmax(340px,1.12fr);
+      gap:clamp(28px,6vw,82px);
+      align-items:center;
+    }
+
+    .step:nth-child(even){
+      grid-template-columns:minmax(340px,1.12fr) minmax(0,.88fr);
+    }
+
+    .step:nth-child(even) .step-copy{order:2;}
+    .step:nth-child(even) .media-stage{order:1;}
+
+    .step-copy{position:relative;}
+
+    .step-number{
+      font-family:"Space Grotesk", sans-serif;
+      font-size:clamp(20px,2vw,28px);
+      font-weight:800;
+      letter-spacing:.04em;
+      text-transform:uppercase;
+      color:#a24b1f;
+      margin-bottom:16px;
+    }
+
+    .step h3{
+      font-family:"Space Grotesk", "Plus Jakarta Sans", sans-serif;
+      font-size:clamp(32px,4.3vw,58px);
+      line-height:.96;
+      letter-spacing:-.055em;
+      margin-bottom:18px;
+    }
+
+    .step-copy > p{
+      color:#514840;
+      font-size:clamp(16px,1.45vw,18px);
+      line-height:1.72;
+      max-width:560px;
+    }
+
+    .human-note{
+      margin-top:18px;
+      color:#6f4a36;
+      font-size:15px;
+      line-height:1.6;
+      max-width:540px;
+    }
+
+    .actions{
+      margin-top:26px;
+      padding:0;
+    }
+
+    .actions strong{
+      display:block;
+      font-family:"Space Grotesk", sans-serif;
+      font-size:14px;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      color:#1d1714;
+      margin-bottom:12px;
+    }
+
+    .actions ol{
+      display:grid;
+      gap:10px;
+      margin:0;
+      padding:0;
+      list-style:none;
+      counter-reset:item;
+    }
+
+    .actions li{
+      counter-increment:item;
+      display:grid;
+      grid-template-columns:32px 1fr;
+      gap:12px;
+      align-items:start;
+      color:#3f3832;
+      font-size:15.5px;
+      line-height:1.55;
+    }
+
+    .actions li::before{
+      content:counter(item);
+      width:32px;
+      height:32px;
+      border-radius:999px;
+      display:grid;
+      place-items:center;
+      color:#fff;
+      font-size:13px;
+      font-weight:900;
+      background:linear-gradient(135deg,#17120f,#3b2b22);
+      box-shadow:0 10px 20px rgba(23,18,15,.12);
+    }
+
+    .step-result{
+      margin-top:22px;
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      color:#8a3a17;
+      font-weight:750;
+      line-height:1.55;
+    }
+
+    .step-result span:first-child{
+      width:28px;
+      height:28px;
+      border-radius:999px;
+      display:grid;
+      place-items:center;
+      flex:0 0 auto;
+      background:rgba(255,90,31,.11);
+      color:#c84a16;
+    }
+
+    .warning{
+      margin-top:22px;
+      padding-left:18px;
+      border-left:4px solid #ff3b30;
+      color:#7a1f19;
+      font-weight:700;
+      line-height:1.58;
+    }
+
+    .media-stage{
+      position:relative;
+      min-height:clamp(280px,32vw,430px);
+      display:grid;
+      place-items:center;
+      perspective:1200px;
+    }
+
+    .media-glow{
+      position:absolute;
+      width:82%;
+      height:72%;
+      border-radius:999px;
+      filter:blur(40px);
+      opacity:.55;
+      background:radial-gradient(circle, rgba(255,90,31,.24), transparent 64%);
+    }
+
+    .step:nth-child(2n) .media-glow{background:radial-gradient(circle, rgba(255,138,61,.18), transparent 64%);}
+    .step:nth-child(3n) .media-glow{background:radial-gradient(circle, rgba(255,177,92,.16), transparent 64%);}
+
+    .capture{
+      position:relative;
+      width:min(100%,610px);
+      min-height:clamp(250px,29vw,385px);
+      padding:14px;
+      border-radius:34px;
+      border:1px solid rgba(255,152,85,.22);
+      transform:rotate(-1.5deg);
+      overflow:hidden;
+      background:
+        linear-gradient(135deg,rgba(255,255,255,.92),rgba(255,246,237,.68)),
+        radial-gradient(circle at 20% 20%, rgba(255,90,31,.14), transparent 36%);
+      box-shadow:
+        0 34px 90px rgba(63,43,28,.13),
+        inset 0 1px 0 rgba(255,255,255,.76);
+      backdrop-filter:blur(16px);
+    }
+
+    .step:nth-child(even) .capture{transform:rotate(1.4deg);}
+
+    .capture img{
+      width:100%;
+      height:100%;
+      min-height:inherit;
+      object-fit:contain;
+      display:block;
+      border-radius:22px;
+      background:#fff;
+      box-shadow:
+        0 14px 34px rgba(63,43,28,.12),
+        0 0 0 1px rgba(255,145,71,.16);
+    }
+
+    .capture.capture-shot{
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.98), rgba(255,244,232,.88)),
+        radial-gradient(circle at 16% 14%, rgba(255,90,31,.18), transparent 34%);
+    }
+
+    .capture.capture-shot .capture-placeholder{display:none;}
+
+    .capture[data-empty="true"]{
+      display:grid;
+      place-items:center;
+      padding:34px;
+    }
+
+    .capture-placeholder{
+      text-align:center;
+      max-width:360px;
+      color:#665a51;
+    }
+
+    .capture-placeholder .icon{
+      width:74px;
+      height:74px;
+      margin:0 auto 16px;
+      border-radius:24px;
+      display:grid;
+      place-items:center;
+      background:rgba(255,90,31,.11);
+      color:#ff5a1f;
+      font-size:30px;
+    }
+
+    .capture-placeholder strong{
+      display:block;
+      font-family:"Space Grotesk", sans-serif;
+      font-size:22px;
+      letter-spacing:-.03em;
+      color:#221b17;
+      margin-bottom:8px;
+    }
+
+    .capture-placeholder code{
+      display:inline-block;
+      margin-top:12px;
+      font-family:"Plus Jakarta Sans", sans-serif;
+      font-size:12px;
+      color:#8a3a17;
+      background:rgba(255,90,31,.09);
+      padding:7px 10px;
+      border-radius:999px;
+    }
+
+    .video-visual{
+      background:
+        radial-gradient(circle at 50% 30%, rgba(255,90,31,.28), transparent 34%),
+        linear-gradient(135deg,#fff,#fff7ec 55%,#ffe8d3);
+    }
+
+    .play{
+      width:92px;
+      height:92px;
+      border-radius:999px;
+      display:grid;
+      place-items:center;
+      margin:0 auto 18px;
+      background:linear-gradient(135deg,#ff5a1f,#ff9952);
+      color:white;
+      font-size:34px;
+      box-shadow:0 24px 50px rgba(255,90,31,.25);
+    }
+
+    .finish{
+      position:relative;
+      margin-top:clamp(72px,10vw,126px);
+      padding:clamp(50px,8vw,92px) clamp(24px,6vw,80px);
+      overflow:hidden;
+      color:#fff;
+      border:1px solid rgba(185,255,221,.18);
+      background:
+        radial-gradient(circle at 16% 18%, rgba(238,255,247,.18), transparent 28%),
+        radial-gradient(circle at 82% 20%, rgba(112,255,203,.16), transparent 30%),
+        linear-gradient(135deg,#0f261d 0%,#174634 48%,#1f7757 100%);
+      border-radius:46px;
+      box-shadow:
+        0 42px 120px rgba(16,77,56,.24),
+        inset 0 1px 0 rgba(255,255,255,.08);
+    }
+
+    .finish::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background-image:
+        radial-gradient(circle at 12% 20%, rgba(255,255,255,.82) 0 4px, transparent 5px),
+        radial-gradient(circle at 34% 82%, rgba(203,255,227,.78) 0 5px, transparent 6px),
+        radial-gradient(circle at 62% 18%, rgba(145,255,211,.72) 0 4px, transparent 5px),
+        radial-gradient(circle at 82% 74%, rgba(255,255,255,.64) 0 5px, transparent 6px);
+      opacity:.62;
+    }
+
+    .finish-content{
+      position:relative;
+      z-index:1;
+      display:grid;
+      grid-template-columns:auto 1fr;
+      gap:clamp(22px,4vw,42px);
+      align-items:center;
+    }
+
+    .finish-badge{
+      width:clamp(110px,15vw,172px);
+      height:clamp(110px,15vw,172px);
+      border-radius:42px;
+      display:grid;
+      place-items:center;
+      font-size:clamp(54px,8vw,88px);
+      color:#0d241c;
+      background:linear-gradient(135deg, #b7f7cb 0%, #38d6c6 100%);
+      box-shadow:
+        0 20px 44px rgba(13,66,50,.24),
+        inset 0 1px 0 rgba(255,255,255,.35);
+      backdrop-filter:blur(18px);
+    }
+
+    .finish h3{
+      font-family:"Space Grotesk", sans-serif;
+      font-size:clamp(34px,5.1vw,72px);
+      line-height:.88;
+      letter-spacing:-.065em;
+      white-space:nowrap;
+      margin-bottom:18px;
+    }
+
+    .finish p{
+      max-width:760px;
+      color:rgba(241,255,248,.86);
+      font-size:clamp(17px,1.7vw,21px);
+      line-height:1.62;
+    }
+
+    .checklist{
+      position:relative;
+      z-index:1;
+      display:grid;
+      grid-template-columns:repeat(5,minmax(0,1fr));
+      gap:10px;
+      margin-top:34px;
+    }
+
+    .check-item{
+      display:flex;
+      align-items:center;
+      gap:9px;
+      padding:12px 13px;
+      border-radius:999px;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(185,255,221,.12);
+      color:#fff;
+      font-size:13px;
+      font-weight:800;
+      white-space:nowrap;
+    }
+
+    .check-item span{
+      width:20px;
+      height:20px;
+      display:grid;
+      place-items:center;
+      border-radius:999px;
+      color:#0d241c;
+      background:linear-gradient(135deg,#b7f7cb,#38d6c6);
+    }
+
+    @media(max-width:920px){
+      .section-2-header,
+      .step,
+      .step:nth-child(even){
+        grid-template-columns:1fr;
+      }
+
+      .step:nth-child(even) .step-copy,
+      .step:nth-child(even) .media-stage{
+        order:initial;
+      }
+
+      .guide-flow::before{
+        left:18px;
+        opacity:.35;
+      }
+
+      .step{padding-left:0;}
+      .media-stage{min-height:auto;}
+      .capture{transform:none !important;}
+      .finish-content{grid-template-columns:1fr;}
+      .checklist{grid-template-columns:1fr 1fr;}
+    }
+
+    @media(max-width:620px){
+      .section-2{padding-inline:16px;}
+      .section-2-header{margin-bottom:58px;}
+      .section-2-header h2{letter-spacing:-.055em;}
+      .capture{border-radius:28px;}
+      .finish{border-radius:32px;}
+      .checklist{grid-template-columns:1fr;}
+      .check-item{
+        white-space:normal;
+        border-radius:20px;
+      }
+    }
+
+    .support-section{
+      position:relative;
+      min-height:100vh;
+      padding:clamp(82px,9vw,132px) clamp(18px,4vw,44px) clamp(96px,10vw,150px);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255,106,26,.28) 0 12%, transparent 34%),
+        radial-gradient(circle at 86% 18%, rgba(255,72,50,.22) 0 10%, transparent 32%),
+        radial-gradient(circle at 50% 95%, rgba(255,154,74,.24) 0 14%, transparent 42%),
+        linear-gradient(180deg, #1b100b 0%, #2a130d 40%, #42170d 72%, #180e0b 100%);
+      overflow:hidden;
+    }
+
+    .support-section::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background-image:radial-gradient(rgba(255,255,255,.10) 1px, transparent 1.1px);
+      background-size:22px 22px;
+      mask-image:linear-gradient(180deg, transparent 0%, black 20%, black 78%, transparent 100%);
+      opacity:.34;
+      pointer-events:none;
+    }
+
+    .support-section::after{
+      content:"";
+      position:absolute;
+      left:50%;
+      top:-180px;
+      width:900px;
+      height:420px;
+      transform:translateX(-50%);
+      background:radial-gradient(circle, rgba(255,106,26,.20), transparent 66%);
+      filter:blur(8px);
+      pointer-events:none;
+    }
+
+    .support-wrap{
+      position:relative;
+      z-index:1;
+      width:min(1120px, 100%);
+      margin:0 auto;
+    }
+
+    .support-header{
+      display:grid;
+      grid-template-columns:minmax(0, .9fr) minmax(260px, .55fr);
+      gap:clamp(28px,5vw,72px);
+      align-items:end;
+      margin-bottom:clamp(34px,5vw,58px);
+    }
+
+    .support-kicker{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      color:#ffd7c0;
+      font-size:12px;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      font-weight:900;
+      margin-bottom:18px;
+    }
+
+    .support-kicker::before{
+      content:"";
+      width:10px;
+      height:10px;
+      border-radius:999px;
+      background:#ff4d3d;
+      box-shadow:0 0 22px rgba(255,77,61,.9);
+    }
+
+    .support-header h2{
+      font-family:"Space Grotesk", "Plus Jakarta Sans", sans-serif;
+      font-size:clamp(44px,7vw,88px);
+      line-height:.88;
+      letter-spacing:-.065em;
+      max-width:780px;
+      margin:0;
+    }
+
+    .support-header p{
+      margin:0;
+      color:rgba(255,247,239,.72);
+      font-size:clamp(16px,1.55vw,19px);
+      line-height:1.65;
+    }
+
+    .support-grid{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      grid-template-areas:
+        "trouble trouble"
+        "prompt checklist";
+      gap:clamp(18px,2.4vw,26px);
+    }
+
+    .big-card{
+      position:relative;
+      border:1px solid rgba(255,255,255,.16);
+      border-radius:clamp(28px,3vw,38px);
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.13), rgba(255,255,255,.06)),
+        radial-gradient(circle at 15% 0%, rgba(255,106,26,.14), transparent 46%);
+      box-shadow:0 30px 80px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.10);
+      backdrop-filter:blur(18px);
+      overflow:hidden;
+    }
+
+    .big-card::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(90deg, rgba(255,255,255,.10), transparent 36%, rgba(255,106,26,.08));
+      opacity:.65;
+      pointer-events:none;
+    }
+
+    .card-inner{
+      position:relative;
+      z-index:1;
+      padding:clamp(24px,4vw,42px);
+    }
+
+    .troubleshooting{grid-area:trouble;}
+    .prompt-card{grid-area:prompt;}
+    .check-card{grid-area:checklist;}
+
+    .card-label{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      margin-bottom:18px;
+      color:#ffd7c0;
+      font-size:12px;
+      font-weight:900;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+    }
+
+    .card-label span{
+      width:28px;
+      height:28px;
+      border-radius:999px;
+      display:grid;
+      place-items:center;
+      background:rgba(255,106,26,.16);
+      border:1px solid rgba(255,154,74,.34);
+      box-shadow:0 0 24px rgba(255,106,26,.18);
+    }
+
+    .big-card h3{
+      font-family:"Space Grotesk", "Plus Jakarta Sans", sans-serif;
+      font-size:clamp(26px,3vw,42px);
+      line-height:1;
+      letter-spacing:-.045em;
+      margin:0 0 14px;
+    }
+
+    .big-card > .card-inner > p{
+      margin:0;
+      color:rgba(255,247,239,.72);
+      font-size:16px;
+      line-height:1.65;
+      max-width:760px;
+    }
+
+    .issue-list{
+      margin-top:clamp(22px,3vw,34px);
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      column-gap:clamp(26px,4vw,58px);
+      row-gap:0;
+    }
+
+    .issue{
+      display:grid;
+      grid-template-columns:36px 1fr;
+      gap:14px;
+      padding:20px 0;
+      border-top:1px solid rgba(255,255,255,.12);
+    }
+
+    .issue:nth-child(1),
+    .issue:nth-child(2){border-top:0;}
+
+    .issue-icon{
+      width:36px;
+      height:36px;
+      border-radius:13px;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(135deg, rgba(255,77,61,.95), rgba(255,106,26,.85));
+      box-shadow:0 12px 30px rgba(255,77,61,.24);
+      color:white;
+      font-weight:900;
+    }
+
+    .issue h4{
+      margin:0 0 6px;
+      font-family:"Space Grotesk", "Plus Jakarta Sans", sans-serif;
+      font-size:19px;
+      letter-spacing:-.025em;
+    }
+
+    .issue p{
+      margin:0;
+      color:rgba(255,247,239,.70);
+      line-height:1.6;
+      font-size:15px;
+    }
+
+    .prompt-box{
+      margin-top:22px;
+      padding:20px;
+      border-radius:24px;
+      background:rgba(15,10,8,.46);
+      border:1px solid rgba(255,255,255,.14);
+      color:rgba(255,247,239,.83);
+      font-family:"Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+      font-size:14px;
+      line-height:1.68;
+      white-space:pre-wrap;
+    }
+
+    .support-button-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:18px;
+    }
+
+    .copy-btn,
+    .template-link{
+      appearance:none;
+      border:0;
+      cursor:pointer;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:52px;
+      padding:0 20px;
+      border-radius:999px;
+      font-weight:900;
+      font-size:14px;
+      text-decoration:none;
+      color:white;
+      background:linear-gradient(135deg, #ff4d1f, #ff8a2a 55%, #ffc074);
+      box-shadow:0 18px 42px rgba(255,106,26,.30), inset 0 1px 0 rgba(255,255,255,.25);
+      transition:transform .2s ease, box-shadow .2s ease;
+    }
+
+    .template-link{
+      background:rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.16);
+      box-shadow:none;
+      color:#fff1e7;
+    }
+
+    .copy-btn:hover,
+    .template-link:hover{transform:translateY(-2px);}
+
+    .support-checklist{
+      margin-top:22px;
+      display:grid;
+      gap:14px;
+    }
+
+    .support-check-item{
+      display:grid;
+      grid-template-columns:28px 1fr;
+      gap:12px;
+      align-items:start;
+      color:rgba(255,247,239,.80);
+      font-weight:700;
+      line-height:1.45;
+    }
+
+    .support-check-item input{
+      margin:2px 0 0;
+      width:22px;
+      height:22px;
+      accent-color:#ff6a1a;
+    }
+
+    .micro-note{
+      margin-top:22px;
+      color:rgba(255,247,239,.58);
+      font-size:13px;
+      line-height:1.6;
+    }
+
+    @media(max-width:900px){
+      .support-header,
+      .support-grid{
+        grid-template-columns:1fr;
+        grid-template-areas:
+          "trouble"
+          "prompt"
+          "checklist";
+      }
+
+      .issue-list{grid-template-columns:1fr;}
+      .issue:nth-child(2){border-top:1px solid rgba(255,255,255,.12);}
+    }
+
+    @media(max-width:560px){
+      .support-section{padding-inline:14px;}
+      .card-inner{padding:22px;}
+      .support-button-row{display:grid;}
+      .copy-btn,
+      .template-link{width:100%;}
+    }
+  </style>
+</head>
+<body>
+  <section class="hero-landing" id="seccion-1">
+    <div class="noise" aria-hidden="true"></div>
+    <div class="orb one" aria-hidden="true"></div>
+    <div class="orb two" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="brand-row">
+          <!-- Paste the logo URL into src="PASTE_LOGO_URL_HERE". There is no default image or visual placeholder. -->
+          <img class="brand-logo" src="https://i.ibb.co/4gf3nDzX/Logo-temporal-1-Photoroom.png" data-placeholder="PASTE_LOGO_URL_HERE" alt="Logo" onerror="this.classList.add('is-empty')" />
+          <span class="brand-placeholder">Logo here</span>
+        </div>
+
+        <h1>Automate Your Gmail Support<br>with Zapier</h1>
+
+        <p class="description">
+          You'll import a template that uses AI to draft support replies inside Gmail. You review the draft, make any changes you want, and send it when it's ready.
+          No more replying to every support email from scratch like it's 2012.
+        </p>
+
+        <div class="badges" aria-label="Automation summary">
+          <div class="badge">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="8"/>
+              <path d="M12 7v5l3.4 2"/>
+            </svg>
+            Setup Time: 20 - 35 min
+          </div>
+
+          <div class="badge">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 19V12"/>
+              <path d="M12 19V8"/>
+              <path d="M18 19V5"/>
+              <path d="M4 19h16"/>
+            </svg>
+            Difficulty: Beginner-Friendly
+          </div>
+        </div>
+
+        <div class="template-cta template-cta-desktop">
+          <a class="template-btn" href="https://zapier.com/sign-up?next=%2Fapp%2Fhome%3FconversationId%3D2cfca93c-1aeb-4177-8577-ad34e0da834e" rel="noopener" target="_blank">
+            <span class="zap-burst">&#10022;</span>
+            <span>Import Zapier Template</span>
+            <span class="cta-arrow">&rarr;</span>
+          </a>
+          <div class="cta-note">Import the workflow and start from a ready-made setup.</div>
+        </div>
+      </div>
+
+      <div class="visual-wrap" aria-label="Automation visual content">
+        <div class="visual-glow" aria-hidden="true"></div>
+
+        <!-- Paste the URL of your screenshot or explainer image into src="". -->
+        <img class="automation-image" src="https://i.ibb.co/KxjxfbKd/Portada.png" data-placeholder="PASTE_AUTOMATION_SCREENSHOT_URL_HERE" alt="Screenshot of the automation in Zapier" onerror="this.classList.add('is-empty')" />
+
+        <div class="flow-fallback" aria-hidden="true">
+          <div class="flow-line"></div>
+          <div class="flow-line two"></div>
+          <div class="flow-core">Drafts</div>
+          <div class="flow-node node-gmail">Gmail</div>
+          <div class="flow-node node-zapier">Zapier</div>
+          <div class="flow-node node-draft">Auto draft</div>
+          <div class="flow-node node-ai">AI</div>
+          <div class="visual-hint">(Paste your screenshot URL into the src of the main image.)</div>
+        </div>
+      </div>
+
+      <div class="template-cta template-cta-mobile">
+        <a class="template-btn" href="https://zapier.com/sign-up?next=%2Fapp%2Fhome%3FconversationId%3D2cfca93c-1aeb-4177-8577-ad34e0da834e" rel="noopener" target="_blank">
+          <span class="zap-burst">&#10022;</span>
+          <span>Import Zapier Template</span>
+          <span class="cta-arrow">&rarr;</span>
+        </a>
+        <div class="cta-note">Import the workflow and start from a ready-made setup.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="next-gradient" aria-hidden="true"></div>
+
+  <section class="section-2" id="seccion-2">
+    <div class="section-2-wrap">
+      <div class="section-2-kicker">Tutorial Guide</div>
+
+      <header class="section-2-header">
+        <h2>Set Up the Automation Step by Step</h2>
+        <p>
+          You'll connect Gmail, import the template, and make sure everything works from start to finish.
+          The goal isn't to build anything from scratch. The template already does most of the work for you, we're mainly connecting accounts and making sure everything is working properly.
+        </p>
+      </header>
+
+      <div class="guide-flow">
+        <article class="step">
+          <div class="step-copy">
+            <div class="step-number">Step 1</div>
+            <h3>Watch the Intro Video</h3>
+            <p>
+              Start with the intro video. It explains what this automation does, how it works, what you can customize, and how to test everything properly.
+            </p>
+            <p class="human-note">This video will answer most of the questions people usually have before getting started.</p>
+            <div class="step-result"><span>&#10003;</span><div>What you should have at the end: A clear understanding of how the automation works before opening Zapier.</div></div>
+          </div>
+
+          <div class="media-stage">
+            <div class="media-glow"></div>
+            <div class="capture video-visual" data-empty="true">
+              <div class="capture-placeholder">
+                <div class="play">&#9654;</div>
+                <strong>(Intro video)</strong>
+                <p>(Under 3 minutes · quick explanation before opening Zapier.)</p>
+                <code>PASTE_VIDEO_OR_THUMBNAIL_URL_HERE</code>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="step">
+          <div class="step-copy">
+            <div class="step-number">Step 2</div>
+            <h3>Create Your Support Email</h3>
+            <p>
+              If you already have a dedicated support inbox, you can use that.
+              If not, create a new Gmail account that will be used exclusively for customer support.
+            </p>
+
+            <div class="actions">
+              <strong>Do This</strong>
+              <ol>
+                <li>Open or create your support Gmail account</li>
+                <li>Save the login details</li>
+                <li>Keep the account open</li>
+                <li>You'll use this same Gmail account when creating your Zapier account</li>
+              </ol>
+            </div>
+
+            <p class="human-note">Why This Matters<br />Keeping support separate from your personal inbox makes automation easier and helps avoid confusion later.</p>
+            <div class="step-result"><span>&#10003;</span><div>What you should have at the end: A Gmail account ready to receive support requests.</div></div>
+          </div>
+
+          <div class="media-stage">
+            <div class="media-glow"></div>
+            <div class="capture capture-shot">
+              <img src="https://i.ibb.co/99wKdMZM/Gmail.png" alt="Support Gmail screenshot" />
+              <div class="capture-placeholder">
+                <div class="icon">&#9993;</div>
+                <strong>(Support Gmail screenshot)</strong>
+                <p>(Paste a screenshot of the account or inbox you'll use for support here.)</p>
+                <code>PASTE_STEP_2_IMAGE_URL_HERE</code>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="step">
+          <div class="step-copy">
+            <div class="step-number">Step 3</div>
+            <h3>Create Your Zapier Account</h3>
+            <p>
+              Create a Zapier account using the same Gmail account you prepared for support.
+            </p>
+
+            <div class="actions">
+              <strong>Do This</strong>
+              <ol>
+                <li>Open Zapier</li>
+                <li>Click Create Account or Continue with Google</li>
+                <li>Select your support Gmail account</li>
+                <li>Complete the signup process</li>
+              </ol>
+            </div>
+
+            <p class="human-note">If your screen looks slightly different from the screenshots, that's completely normal. Zapier updates their interface quite often, so focus on finding the same feature rather than matching the screenshots exactly. (Otherwise we'd have to update these guides every week.)</p>
+            <div class="step-result"><span>&#10003;</span><div>What you should have at the end: An active Zapier account connected to your support Gmail.</div></div>
+          </div>
+
+          <div class="media-stage">
+            <div class="media-glow"></div>
+            <div class="capture capture-shot">
+              <img src="https://i.ibb.co/qYGxjD1Z/Signing-up-with-Gmail-is-easier-3.png" alt="Zapier signup with Gmail screenshot" />
+              <div class="capture-placeholder">
+                <div class="icon">&#9889;</div>
+                <strong>(Zapier signup screenshot)</strong>
+                <p>(Paste the screen showing the Google login or signup here.)</p>
+                <code>PASTE_STEP_3_IMAGE_URL_HERE</code>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="step">
+          <div class="step-copy">
+            <div class="step-number">Step 4</div>
+            <h3>Import the Zapier Template</h3>
+            <p>
+              Click the button below to import the automation directly into your account.
+              Zapier will create a copy of the workflow for you automatically.
+            </p>
+
+            <div class="actions">
+              <strong>Do This</strong>
+              <ol>
+                <li>Click Import Template</li>
+                <li>Wait for the import to finish</li>
+                <li>Confirm the automation appears inside your account</li>
+              </ol>
+            </div>
+
+            <p class="human-note">The whole point of using the template is that you don't have to build the automation yourself.</p>
+            <div class="step-result"><span>&#10003;</span><div>What you should have at the end: The automation visible inside your Zapier account.</div></div>
+          </div>
+
+          <div class="media-stage">
+            <div class="media-glow"></div>
+            <div class="capture capture-shot">
+              <img src="https://i.ibb.co/q2JTqQk/Try-It.png" alt="Template Try it button screenshot" />
+              <div class="capture-placeholder">
+                <div class="icon">&#8599;</div>
+                <strong>(Template "Try it" button screenshot)</strong>
+                <p>(Paste the template screenshot with the import button highlighted here.)</p>
+                <code>PASTE_STEP_4_IMAGE_URL_HERE</code>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="step">
+          <div class="step-copy">
+            <div class="step-number">Step 5</div>
+            <h3>Connect Your Support Gmail</h3>
+            <p>
+              Zapier will now ask you to connect the Gmail account that will be used for customer support.
+            </p>
+
+            <div class="actions">
+              <strong>Do This</strong>
+              <ol>
+                <li>Click Connect Account</li>
+                <li>Sign into your support Gmail</li>
+                <li>Approve the permissions</li>
+                <li>Return to Zapier</li>
+              </ol>
+            </div>
+
+            <p class="human-note">Zapier needs permission to read and send emails on your behalf. Just make sure you're connecting the correct Gmail account before continuing. (Uff. This is usually where people realize they're logged into three different Gmail accounts.)</p>
+            <div class="step-result"><span>&#10003;</span><div>What you should have at the end: A successfully connected Gmail account.</div></div>
+          </div>
+
+          <div class="media-stage">
+            <div class="media-glow"></div>
+            <div class="capture capture-shot">
+              <img src="https://i.ibb.co/C56CrqQn/Connect-your-gmail-2.png" alt="Gmail connection screenshot in Zapier" />
+              <div class="capture-placeholder">
+                <div class="icon">&#128274;</div>
+                <strong>(Gmail connection screenshot)</strong>
+                <p>(Paste the Gmail account selection screen inside Zapier here.)</p>
+                <code>PASTE_STEP_5_IMAGE_URL_HERE</code>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="step">
+          <div class="step-copy">
+            <div class="step-number">Step 6</div>
+            <h3>Review the Important Fields</h3>
+            <p>
+              Before turning the automation on, take a quick look through the settings.
+              We're not rebuilding anything here. We're simply making sure the important fields are still configured correctly.
+            </p>
+
+            <div class="actions">
+              <strong>Check These Fields</strong>
+              <ol>
+                <li>Search Keywords</li>
+                <li>Random Delay</li>
+                <li>Reply Filter (Re:)</li>
+                <li>No Reply Filter</li>
+              </ol>
+            </div>
+
+            <div class="warning">Important Warning<br />Do not remove the "Re:" filter.<br />This prevents the automation from replying inside existing email conversations.<br />It looks like one of those settings nobody pays attention to, but this one actually matters.<br />(Yes, this is the boring part. It's also the part that stops things breaking later.)</div>
+            <div class="step-result"><span>&#10003;</span><div>What you should have at the end: Every step showing a successful connection and green check marks.</div></div>
+          </div>
+
+          <div class="media-stage">
+            <div class="media-glow"></div>
+            <div class="capture capture-shot">
+              <img src="https://i.ibb.co/jPgr6VB7/Check-all-fields.png" alt="Zap field review screenshot" />
+              <div class="capture-placeholder">
+                <div class="icon">&#10003;</div>
+                <strong>(Reviewed fields screenshot)</strong>
+                <p>(Paste a screenshot here showing the filters or green check marks in the Zap.)</p>
+                <code>PASTE_STEP_6_IMAGE_URL_HERE</code>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="step">
+          <div class="step-copy">
+            <div class="step-number">Step 7</div>
+            <h3>Activate and Test the Zap</h3>
+            <p>
+              Turn the automation on and send a test email from a different email account.
+              The goal is to confirm that everything works from start to finish.
+            </p>
+
+            <div class="actions">
+              <strong>What To Check</strong>
+              <ol>
+                <li>The Zap runs successfully</li>
+                <li>The delay is applied</li>
+                <li>A reply is generated</li>
+                <li>The email is sent</li>
+              </ol>
+            </div>
+
+            <p class="human-note">At this point, everything should be working end to end.<br />Nice! That's one less thing for you to do manually.</p>
+            <div class="step-result"><span>&#10003;</span><div>What you should have at the end: A successful test reply generated by the automation.</div></div>
+          </div>
+
+          <div class="media-stage">
+            <div class="media-glow"></div>
+            <div class="capture capture-shot">
+              <img src="https://i.ibb.co/p6QkHxYW/paso-7.png" alt="Working test screenshot for step 7" />
+              <div class="capture-placeholder">
+                <div class="icon">&#128640;</div>
+                <strong>(Working test screenshot)</strong>
+                <p>(Paste the screenshot of the activated Zap or the received test email here.)</p>
+                <code>PASTE_STEP_7_IMAGE_URL_HERE</code>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <section class="finish" aria-label="Installation complete">
+        <div class="finish-content">
+          <div class="finish-badge">OK</div>
+          <div>
+            <h3>Installation Complete</h3>
+            <p>
+              Your support automation is now active.
+              What used to be a manual task is now happening automatically in the background.
+              Before moving on, take a minute to run through the final checks below and make sure everything is working exactly as expected.
+            </p>
+          </div>
+        </div>
+
+        <div class="checklist">
+          <div class="check-item"><span>&#10003;</span>Gmail Connected</div>
+          <div class="check-item"><span>&#10003;</span>Zap Activated</div>
+          <div class="check-item"><span>&#10003;</span>Test Email Sent</div>
+          <div class="check-item"><span>&#10003;</span>Reply Received</div>
+          <div class="check-item"><span>&#10003;</span>Everything Matches the Guide</div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="support-section" id="seccion-3">
+    <div class="support-wrap">
+      <header class="support-header">
+        <div>
+          <div class="support-kicker">Support & Troubleshooting</div>
+          <h2>If Something Isn't Working</h2>
+        </div>
+        <p>
+          Most issues come from a connection problem, a missing permission, or a setting being changed accidentally.
+          Before clicking random buttons, check these first.
+        </p>
+      </header>
+
+      <div class="support-grid">
+        <article class="big-card troubleshooting">
+          <div class="card-inner">
+            <div class="card-label"><span>!</span> Troubleshooting</div>
+            <h3>If Something Isn't Working</h3>
+            <p>
+              Most issues come from a connection problem, a missing permission, or a setting being changed accidentally.
+              Before clicking random buttons, check these first.
+            </p>
+
+            <div class="issue-list">
+              <div class="issue">
+                <div class="issue-icon">1</div>
+                <div>
+                  <h4>My Gmail Account Doesn't Appear</h4>
+                  <p>Click Connect New Account and sign in again using the correct Gmail account.</p>
+                </div>
+              </div>
+
+              <div class="issue">
+                <div class="issue-icon">2</div>
+                <div>
+                  <h4>The Zap Doesn't Run</h4>
+                  <p>Make sure the Zap is turned on and that you're sending the test email to the Gmail account connected to the automation.</p>
+                </div>
+              </div>
+
+              <div class="issue">
+                <div class="issue-icon">3</div>
+                <div>
+                  <h4>The Automation Replies Inside Existing Conversations</h4>
+                  <p>Check that the "Re:" filter is still present in the setup. Removing this filter can cause replies to be added to existing email threads.</p>
+                </div>
+              </div>
+
+              <div class="issue">
+                <div class="issue-icon">4</div>
+                <div>
+                  <h4>Emails Are Not Being Sent</h4>
+                  <p>Reconnect Gmail, review the permissions, and run another test email.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="big-card prompt-card">
+          <div class="card-inner">
+            <div class="card-label"><span>AI</span> Prompt</div>
+            <h3>Need Help?</h3>
+            <p>If something looks different from the guide or you're seeing an unusual error, copy the prompt below and paste it into ChatGPT.</p>
+
+            <pre class="prompt-box" id="promptText">I am setting up a Gmail support automation in Zapier. This guide includes these steps: watch the intro video, create a support Gmail account, create a Zapier account with that same Gmail, import the Zapier template, connect the support Gmail, review the important fields, and activate and test the Zap. The important fields I need to preserve are Search Keywords, Random Delay, the Reply Filter (Re:), and the No Reply Filter. I should not remove the "Re:" filter because it prevents replies inside existing email conversations. I am currently on step [STEP NUMBER OR STEP NAME]. What I see on screen is: [DESCRIBE WHAT YOU SEE]. The error or problem is: [PASTE ERROR OR EXPLAIN THE ISSUE]. Based only on this setup, tell me exactly what to check next, in order, using simple step-by-step instructions. Also tell me whether the problem is most likely related to the Gmail connection, Zapier permissions, the imported template, one of the important fields, or the final test.</pre>
+
+            <div class="support-button-row">
+              <button class="copy-btn" id="copyPromptButton" onclick="copyPrompt()" type="button">Copy Prompt</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="big-card check-card">
+          <div class="card-inner">
+            <div class="card-label"><span>&#10003;</span> Checklist</div>
+            <h3>Before You Leave</h3>
+            <p>Take a moment to verify these items before moving on. It's a quick way to avoid the classic "I thought it was working."</p>
+
+            <div class="support-checklist">
+              <label class="support-check-item"><input type="checkbox" /> <span>Gmail Connected</span></label>
+              <label class="support-check-item"><input type="checkbox" /> <span>Zap Activated</span></label>
+              <label class="support-check-item"><input type="checkbox" /> <span>Test Email Sent</span></label>
+              <label class="support-check-item"><input type="checkbox" /> <span>Reply Received</span></label>
+              <label class="support-check-item"><input type="checkbox" /> <span>Everything Matches the Guide</span></label>
+            </div>
+
+            <p class="micro-note">Once you've checked everything off, you're ready to move on to the next automation.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function copyPrompt(){
+      const text = document.getElementById('promptText').innerText.trim();
+      navigator.clipboard.writeText(text).then(function(){
+        const button = document.getElementById('copyPromptButton');
+        const original = button.innerText;
+        button.innerText = 'Prompt copied';
+        setTimeout(function(){ button.innerText = original; }, 1600);
+      }).catch(function(){
+        alert('Could not copy. Select the text and copy it manually.');
+      });
+    }
+  </script>
+</body>
+</html>
